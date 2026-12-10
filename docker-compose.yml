@@ -1,0 +1,8 @@
+services:
+  app:
+    build: .
+    container_name: todo-app
+    ports:
+      - "8000:8000"
+    environment:
+      - STUDENT_INFO=Youssef - 20232022140
