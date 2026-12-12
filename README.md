@@ -92,3 +92,16 @@ python -m pytest -v
 
 An AI assistant (Claude) was used to help understand concepts and debug setup
 problems. All configuration was run, tested and understood by the student.
+
+## Logging with Loki (bonus tool)
+
+Logs are collected by Grafana Alloy (alloy-config.alloy), stored in Loki and searched in Grafana.
+
+1. Open http://localhost:3000 > Connections > Data sources > Add > Loki.
+2. URL: http://loki:3100, then Save and test.
+3. Open Explore, choose Loki, and run these queries:
+
+    {container="todo-app"}
+    {container="todo-app"} | json | level="ERROR"
+
+The first shows all application logs, the second only the ERROR level.
